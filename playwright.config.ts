@@ -26,7 +26,8 @@ export default defineConfig({
     : {
         command: "npm run dev",
         url: "http://localhost:3000",
-        reuseExistingServer: !process.env.CI,
+        // A server already running could still be pointed at the real project.
+        reuseExistingServer: false,
         stdout: "ignore",
         timeout: 120 * 1000,
       },

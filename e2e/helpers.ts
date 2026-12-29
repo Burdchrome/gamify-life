@@ -1,5 +1,6 @@
 import { expect, type Page } from "@playwright/test";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
+import { assertTestProject } from "./test-project-guard";
 
 type TestAccount = {
   label: string;
@@ -26,6 +27,7 @@ export const decoyAccount: TestAccount = {
 };
 
 export async function signInTestUser(page: Page) {
+  assertTestProject(process.env.NEXT_PUBLIC_SUPABASE_URL);
   const email = getRequiredEnv("TEST_EMAIL");
   const password = getRequiredEnv("TEST_PASSWORD");
 
@@ -60,6 +62,7 @@ export async function signInTestUser(page: Page) {
 export async function createSignedInSupabaseClient(
   account: TestAccount,
 ): Promise<SupabaseClient> {
+  assertTestProject(process.env.NEXT_PUBLIC_SUPABASE_URL);
   const supabase = createClient(
     getRequiredEnv("NEXT_PUBLIC_SUPABASE_URL"),
     getRequiredEnv("NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY"),
